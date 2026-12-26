@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env*
+*.gguf
+*.zip
+*.log
+*.jsonl
+runs/
+.playwright-cli/

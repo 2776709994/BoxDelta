@@ -1,0 +1,73 @@
+{
+  "T01": [
+    8,
+    1
+  ],
+  "T02": [
+    50,
+    0
+  ],
+  "T03": [
+    15,
+    0
+  ],
+  "T04": [
+    12,
+    2
+  ],
+  "T05": [
+    30,
+    3
+  ],
+  "T06": [
+    32,
+    0
+  ],
+  "T07": [
+    6,
+    0
+  ],
+  "T08": [
+    25,
+    2
+  ],
+  "T09": [
+    18,
+    1
+  ],
+  "T10": [
+    48,
+    0
+  ],
+  "T11": [
+    76,
+    0
+  ],
+  "T12": [
+    96,
+    2
+  ],
+  "T13": "conflict",
+  "T14": "conflict",
+  "T15": "aftersales",
+  "T16": "aftersales",
+  "T17": "units",
+  "T18": "unchecked",
+  "T19": "amend",
+  "T20": "partial",
+  "T21": "excess",
+  "T22": "impossible",
+  "T23": "words",
+  "T24": "instruction",
+  "T25": [
+    18,
+    0
+  ],
+  "T26": "repeat",
+  "T27": "multiple",
+  "T28": "multiple",
+  "T29": "missing",
+  "T30": "question",
+  "T31": "unknown",
+  "T32": "aftersales"
+}

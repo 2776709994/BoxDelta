@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "script": "reconcile.py",
+  "operations": {
+    "reconcile": {
+      "description": "Match local Spark evidence to order lines, block unsafe decisions and write four auditable outputs.",
+      "function": "reconcile",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "string",
+            "const": "orders.json"
+          },
+          "notes": {
+            "type": "string",
+            "const": "notes.json"
+          },
+          "raw": {
+            "type": "string",
+            "const": "raw.json"
+          },
+          "view": {
+            "type": "string",
+            "const": "view.html"
+          },
+          "review": {
+            "type": "string",
+            "const": "review.json"
+          },
+          "table": {
+            "type": "string",
+            "const": "review.csv"
+          },
+          "page": {
+            "type": "string",
+            "const": "review.html"
+          },
+          "draft": {
+            "type": "string",
+            "const": "requests.txt"
+          }
+        },
+        "required": [
+          "orders",
+          "notes",
+          "raw",
+          "view",
+          "review",
+          "table",
+          "page",
+          "draft"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "orders",
+        "notes",
+        "raw",
+        "view"
+      ],
+      "writes": [
+        "review",
+        "table",
+        "page",
+        "draft"
+      ],
+      "mutates": [],
+      "args": [
+        {
+          "parameter": "orders",
+          "read": "json"
+        },
+        {
+          "parameter": "notes",
+          "read": "json"
+        },
+        {
+          "parameter": "raw",
+          "read": "json"
+        },
+        {
+          "parameter": "view",
+          "read": "text"
+        },
+        {
+          "parameter": "review",
+          "read": "inline"
+        },
+        {
+          "parameter": "table",
+          "read": "inline"
+        },
+        {
+          "parameter": "page",
+          "read": "inline"
+        },
+        {
+          "parameter": "draft",
+          "read": "inline"
+        }
+      ],
+      "summary_fields": [
+        "counts",
+        "review_fen",
+        "receipt_count",
+        "line_count"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Preserve exact bytes of recorded inputs, outputs and executor sources across platforms.
+* -text
+*.png binary

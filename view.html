@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>箱差 BoxDelta · 门店收货复核</title>
+<style>
+:root{--ink:#162e2b;--quiet:#516560;--rule:#d9dfd9;--paper:#f3f4ed;--forest:#123d34;--citrus:#f5c557;--warm:#ffefcb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:var(--paper)}
+header{background:var(--forest);color:white}.bar,main{max-width:1440px;margin:auto;padding:0 4vw}.bar{height:68px;display:flex;align-items:center;gap:18px}.logo{font-weight:800;font-size:21px;letter-spacing:-.9px;display:flex;gap:10px;align-items:center}
+.logo svg{width:32px;height:32px}.off{margin-left:auto;color:#e2efe9;font-size:12px}.off:before{content:"";display:inline-block;vertical-align:1px;background:#aae0b6;width:7px;height:7px;border-radius:100%;margin-right:7px}
+h1,h2,h3,p,blockquote{margin:0}h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-1px;line-height:1.35}h2{font-size:18px}h3{font-size:14px}
+small,.hint{color:var(--quiet);font-size:12px}.heading{display:flex;align-items:center;justify-content:space-between;margin:25px 0 18px;gap:12px}.heading p{margin-top:5px;color:var(--quiet)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--rule);background:white;border-radius:7px;padding:7px 13px;font-weight:600}button:hover{border-color:var(--forest);background:#f0f4ed}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ca6f16;outline-offset:2px}button:disabled{opacity:.5;cursor:auto}
+.metrics{display:grid;grid-template-columns:1.5fr repeat(4,1fr);border-radius:14px;background:white;border:1px solid var(--rule);overflow:hidden;margin-bottom:18px}.metric{display:flex;flex-direction:column;justify-content:center;padding:14px 21px;background:#fff;border-right:1px solid var(--rule);gap:2px}
+.metric b{font-size:27px;line-height:1.25;font-weight:720;font-variant-numeric:tabular-nums}.metric i,.mono{font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.2px;font-style:normal}.metric:first-child{background:var(--citrus);color:#222d24}.metric:first-child span{font-size:12px}.metric:last-child{border:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(360px,1fr);gap:18px;align-items:start}
+section,.proof{background:#fff;border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px}
+input{font-size:13px;background:#f6f8f5;border:1px solid var(--rule);border-radius:7px;padding:7px 12px;max-width:52%}
+.tabs{display:flex;gap:5px;padding:0 15px 13px;overflow:auto}.tabs button{padding:5px 10px;white-space:nowrap;border:0;color:var(--quiet);font-size:13px}.tabs button[aria-pressed=true],.solid{background:var(--forest);color:white}.solid:hover{background:#25604d}
+.lines{overflow:auto;max-height:604px;scrollbar-width:thin}
+.line{border:0;border-top:1px solid #e9ece6;border-radius:0;width:100%;display:grid;grid-template-columns:1.45fr .76fr .88fr .78fr;align-items:center;font-size:13px;gap:6px;text-align:left;padding:11px 16px;font-weight:480;font-variant-numeric:tabular-nums}
+.line>span:last-child{text-align:right}.line strong{display:block;font-size:14px;font-weight:650}.line small{display:block;font-size:11.5px}.cols{font-size:12px;font-weight:580;background:#f5f7f3;color:var(--quiet);padding:8px 16px;position:sticky;top:0}
+.line[aria-pressed=true]{background:#edf6f0;box-shadow:inset 4px 0 #247155}.chip{display:inline-block;font-size:12px;border-radius:5px;padding:3px 7px;font-weight:600;background:#f0eff1;color:#55575b;width:fit-content}
+.review{background:#ffedc3;color:#7a4605}.hold{background:#fae6df;color:#923d28}.clear{background:#e3f1e8;color:#1b614c}
+.detail{padding:19px 21px 21px}.detail h2{font-size:22px;margin:4px 0}.id{display:flex;justify-content:space-between;align-items:center}.detail h3{margin:15px 0 6px}.detail p{overflow-wrap:anywhere}
+blockquote{padding:11px 14px;border-radius:8px;background:#f4f6f1;line-height:1.8;overflow-wrap:anywhere}mark{color:inherit;background:var(--warm);border-bottom:1px solid #dca448}
+.math{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:9px;margin:14px 0 9px}.math div{padding:9px 11px;border-right:1px solid var(--rule)}.math div:last-child{border:0}.math b{display:block;font-size:19px}
+.calc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.calc b{font-size:22px}.reason{font-size:13px;color:#744309;background:#fff6e1;border-radius:7px;padding:8px 11px;margin-top:8px}
+.message{padding:12px 13px;background:#f4f7f5;margin:6px 0 10px;border-radius:7px;font-size:13px}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:13px}
+details{margin-top:14px;border-top:1px dashed var(--rule);padding-top:10px}summary{cursor:pointer;font-size:13px;font-weight:650}pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#132e29;color:#e0f3e9;padding:12px;border-radius:7px}
+.proof{margin:16px 0 24px;padding:13px 18px;overflow-wrap:anywhere}.proof p{margin:7px 0}.proof code{font:12px Consolas,monospace}
+.foot{display:flex;justify-content:space-between;gap:12px;padding:10px 15px;border-top:1px solid var(--rule)}
+@media(max-width:970px){.layout{grid-template-columns:minmax(0,1fr)}.lines{max-height:330px}.metric{padding:12px}.bar{gap:10px}.subtitle{display:none}.metric b{font-size:22px}}
+@media(max-width:610px){.bar,main{padding:0 12px}.bar{height:54px}.logo{font-size:17px}.logo svg{width:26px}.heading{margin:18px 0 13px}.heading p{font-size:12px}.heading button{display:none}.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:12px}.metric{padding:10px 7px;font-size:12px}.metric:first-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:5px;padding:10px}.metric b{font-size:20px}.metric:first-child span{font-size:11px}.metric:first-child small{font-size:11px}.metric i{font-size:11px}.line{padding:9px;font-size:12px;gap:3px;grid-template-columns:1.2fr .72fr .69fr .82fr}.line strong{font-size:13px}.chip{padding:2px 5px;font-size:11px}.detail{padding:14px}.math div{padding:7px}.tabs{gap:0;padding:0 7px 9px}.tabs button{padding:5px 7px;font-size:12px}.sectionhead{padding:11px}.off{font-size:11px}.foot{font-size:11px}.layout{gap:12px}.lines{max-height:266px}}
+@media print{body{background:white}.bar{color:black}.heading button,.layout>section:first-child,.actions,.proof,details{display:none}.layout,.detail{display:block;border:none}.detail{padding:0}.metrics{display:none}.heading p{color:#222}}
+.handoff{margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#e5ece3;border-radius:11px}
+.handoff small{display:block}.handoff strong{font-size:15px}.follow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px;font-weight:650}
+.follow select{max-width:100%;padding:6px 10px;border:1px solid #c6d4ca;border-radius:6px;color:var(--forest);font:inherit;background:#fff}
+.follow select:focus-visible{outline:3px solid #ca6f16;outline-offset:2px}.line .stage{display:block;color:#126849;font-size:12px;font-weight:700}
+@media print{.handoff{display:none}}
+</style></head>
+<body><header><div class="bar"><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 9 18 1l16 8v18l-16 8L2 27Z" fill="#f5c557"/><path d="m2 9 16 8 16-8M18 17v18M10 5l16 8v7" fill="none" stroke="#163d34" stroke-width="2"/><path d="m5 20 9 4v4l-9-4Z" fill="#163d34"/></svg>箱差 BoxDelta</div><span class="subtitle">到货复核单</span><div class="off">本地报告 · 无外发</div></div></header>
+<main><div class="heading"><div><h1>逐单核对少到和破损</h1><p id="intro"></p></div><button id="print">打印当前记录</button></div>
+<div class="metrics" id="metrics"></div>
+<div class="layout"><section><div class="sectionhead"><h2>收货记录</h2><input id="search" aria-label="搜索品名或单号" placeholder="查品名、单号、记录号"></div><div class="tabs" id="tabs"></div>
+<div class="lines" id="lines"></div>
+<div class="foot"><small id="shown"></small><small>待核货值不代表赔付</small></div></section>
+<section id="detail" class="detail" aria-live="polite" tabindex="-1"></section></div>
+<div class="handoff"><div><strong id="progress" role="status">交班记录</strong><small>只在本页保留。刷新或关闭前请导出，原始金额保持不变。</small></div><button id="export" disabled>导出交班表</button></div>
+<details class="proof"><summary>查看运行记录和核对方法</summary><div id="run"></div></details>
+</main>
+<script id="dataset" type="application/json">__BOXDELTA_PAYLOAD__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('dataset').textContent)
+const $=id=>document.getElementById(id)
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const money=v=>v==null?'—':'¥'+(v/100).toFixed(2)
+const labels={review:'待核差异',hold:'暂缓',clear:'已核对',duplicate:'重复',all:'全部'}
+const states={final:'本次已清点',pending:'尚未结束',amend:'更正或累计',unclear:'不明确',invalid:'无有效结果'}
+const chip=r=>'<span class="chip '+r.status+'">'+labels[r.status]+'</span>'
+const node=(tag,cls,text)=>'<'+tag+' class="'+cls+'">'+text+'</'+tag+'>'
+const metric=(label,b,h)=>node('div','metric','<span>'+esc(label)+'</span><b>'+esc(b)+'</b><small>'+esc(h)+'</small>')
+$('intro').textContent=data.line_count+' 笔订单 · '+data.receipt_count+' 条留言 · 实收包含坏件，少到与破损分开核对'
+$('metrics').innerHTML=metric('待核货值',money(data.review_fen),'按订单单价估算')+metric('待核差异',data.counts.review,'逐单核实')+metric('暂缓处理',data.counts.hold,'不计金额')+metric('核对相符',data.counts.clear,'无需追问')+metric('重复消息',data.counts.duplicate,'不重复计数')
+let filter=data.counts.review?'review':'all',active=null
+const followups=new Map()
+const stages=['未标记','等补充凭证','已核实，待对方回复','已处理，无需追问','交下一班复核']
+function progress(){
+ $('progress').textContent='交班记录 · 已标记 '+followups.size+' / '+data.rows.length+' 条'
+ $('export').disabled=followups.size===0
+ document.querySelectorAll('#lines button').forEach(b=>{b.querySelector('.stage').textContent=followups.get(b.dataset.id)||''})
+}
+$('export').onclick=()=>{
+ const marked=data.rows.filter(r=>followups.has(r.id))
+ if(!marked.length)return
+ const table=[['记录','订单','程序判断','人工跟进','原文校验值'],...marked.map(r=>[r.id,r.order,labels[r.status],followups.get(r.id),r.input_sha256])]
+ const csv=table.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.download='BoxDelta-'+data.run.time_utc.slice(0,10)+'-handoff.csv'
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+const start=data.rows.find(r=>location.hash==='#'+r.id)
+if(start){filter=start.status;active=start.id}
+function focusRow(r,fromUser=false){
+ active=r.id
+ document.querySelectorAll('#lines button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===active)))
+ const i=r.message.indexOf(r.quote), valid=i>=0&&r.quote
+ const msg=valid?esc(r.message.slice(0,i))+'<mark>'+esc(r.quote)+'</mark>'+esc(r.message.slice(i+r.quote.length)):esc(r.message)
+ const quantities=[['订购',r.ordered],['识别实收',r.received],['识别破损',r.damaged],['少到',r.short]]
+ const claim=r.status==='review'
+ const brief='<div class="id"><span class="mono">'+esc(r.id)+' / '+esc(r.order)+'</span>'+chip(r)+'</div><h2>'+esc(r.product)+'</h2><h3>收货原文 <small>· 橙色为模型引文</small></h3><blockquote>'+msg+'</blockquote>'
+ const math='<div class="math">'+quantities.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'
+ const calc=claim?'<div class="calc"><span>（少到 '+r.short+' + 破损 '+r.damaged+'）× '+money(r.unit_fen)+'</span><b>'+money(r.review_fen)+'</b></div>':''
+ const draft=claim?'<h3>核对草稿 <small>· 不含单价和内部留言</small></h3><p id="draft" class="message">'+esc(r.draft)+'</p><div class="actions"><button class="solid" id="copy">复制这笔草稿</button><span id="notice" class="hint" role="status">核完凭证再使用</span></div>':''
+ $('detail').innerHTML=brief+math+calc+'<p class="reason">'+esc(r.reason)+'</p>'+draft+'<details id="model"><summary>查看 Spark 原始输出 · '+esc(states[r.state])+'</summary><pre>'+esc(r.raw)+'</pre><small>输入 SHA-256</small><p class="mono">'+esc(r.input_sha256)+'</p></details>'
+ if(claim)$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(r.draft);$('notice').textContent='已复制，未发送'}catch{const s=window.getSelection(),g=document.createRange();g.selectNodeContents($('draft'));s.removeAllRanges();s.addRange(g);$('notice').textContent='已选中，请手动复制'}}
+ const label=document.createElement('label')
+ label.className='follow';label.textContent='人工跟进'
+ const choice=document.createElement('select')
+ for(const stage of stages)choice.add(new Option(stage,stage))
+ choice.value=followups.get(r.id)||stages[0]
+ choice.onchange=()=>{
+   if(choice.selectedIndex)followups.set(r.id,choice.value)
+   else followups.delete(r.id)
+   progress()
+ }
+ label.append(choice);$('detail').append(label)
+ if(fromUser&&innerWidth<=970)$('detail').scrollIntoView({block:'start'})
+}
+function draw(){
+ $('tabs').innerHTML=Object.keys(labels).map(k=>'<button data-tab="'+k+'" aria-pressed="'+(filter===k)+'">'+labels[k]+' '+(data.counts[k]??data.rows.length)+'</button>').join('')
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.tab;draw()})
+ const q=$('search').value.toLowerCase().trim()
+ const rows=data.rows.filter(r=>(filter==='all'||filter===r.status)&&[r.product,r.id,r.order].some(x=>x.toLowerCase().includes(q)))
+ $('lines').innerHTML='<div class="line cols"><span>商品 / 订单</span><span>收 / 订</span><span>状态</span><span>待核货值</span></div>'+rows.map(r=>'<button class="line" data-id="'+esc(r.id)+'"><span><strong>'+esc(r.product)+'</strong><small>'+esc(r.id)+' · '+esc(r.order)+'</small></span><span>'+esc(r.received)+' / '+esc(r.ordered)+'</span>'+chip(r)+'<span>'+money(r.review_fen)+'</span></button>').join('')
+ $('shown').textContent='显示 '+rows.length+' / '+data.rows.length+' 条'
+ $('lines').querySelectorAll('button').forEach((b,i)=>{
+  const tag=document.createElement('span');tag.className='stage'
+  b.firstElementChild.append(tag);b.onclick=()=>focusRow(rows[i],true)
+ })
+ progress()
+ $('lines').scrollTop=0
+ const item=rows.find(r=>r.id===active)||rows[0]
+ if(item)focusRow(item);else $('detail').textContent='没有匹配的记录。试试“全部”或清空搜索。'
+}
+$('search').oninput=()=>{if($('search').value.trim())filter='all';draw()}
+$('print').onclick=()=>window.print()
+const run=data.run
+$('run').innerHTML='<p>核价仅包括已逐字匹配且通过数量校验的差异。暂缓和重复消息不计入金额。所有结论需人工复核。请勿整份转发此内部报告。</p><p>本次推理 '+run.calls+' 次，用时 '+run.elapsed+' 秒，含本地请求及记录写入。重复留言复用结果。</p><p>无对应留言的订单 '+esc(data.unmatched_orders.join('、')||'无')+'</p><code>'+esc(run.model)+'<br>HF '+esc(run.revision)+'<br>SparkACEHarness '+esc(run.harness_commit)+'<br>'+esc(run.time_utc)+'</code>'
+draw()
+if(start){
+ const selected=document.querySelector('#lines [aria-pressed=true]')
+ if(selected&&selected.getBoundingClientRect().bottom>$('lines').getBoundingClientRect().bottom)$('lines').scrollTop=Math.max(0,selected.getBoundingClientRect().top-$('lines').getBoundingClientRect().top-60)
+}
+window.addEventListener('hashchange',()=>{
+ const target=data.rows.find(r=>location.hash==='#'+r.id)
+ if(target){filter=target.status;active=target.id;$('search').value='';draw()}
+})
+</script></body></html>

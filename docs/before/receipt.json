@@ -1,0 +1,119 @@
+{
+  "implementation": "SparkACEHarness / StructuredSkillExecutor.execute",
+  "commit": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "version": 1,
+  "operation": "reconcile",
+  "parameters": {
+    "orders": "orders.json",
+    "notes": "notes.json",
+    "raw": "raw.json",
+    "view": "view.html",
+    "review": "review.json",
+    "table": "review.csv",
+    "page": "review.html",
+    "draft": "requests.txt"
+  },
+  "authorizations": [
+    {
+      "tool": "read",
+      "files": [
+        "orders.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "notes.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "raw.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "view.html"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "review.json",
+        "review.csv",
+        "review.html",
+        "requests.txt"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "file": "orders.json",
+      "sha256": "e528201e26a11505b7053c8cbf4cefa5307b5b21f4dbd1aa03557cf7113985b8"
+    },
+    {
+      "file": "notes.json",
+      "sha256": "ae8b90dc38d41aa0c9d89b1426a06b3adb0d1940e515423e891362ba8ab902a2"
+    },
+    {
+      "file": "raw.json",
+      "sha256": "412cc95421d0e20cf2ebdcafe743d82994f8215e6abe55449506dcd0a735959d"
+    },
+    {
+      "file": "view.html",
+      "sha256": "e7062746a1a88bfeb318542ea47051587c9ed80d46db244077a4c0d95202c89b"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "review.json",
+      "sha256": "fb441cf4f2cd9c92a0cfa10b802d16f6c6e6e7af8bc9a1ad65ee132d05221d2f"
+    },
+    {
+      "file": "review.csv",
+      "sha256": "53fbfea4b474f7845b276a3194bd624dece05548b500e61ba307eee78a192267"
+    },
+    {
+      "file": "review.html",
+      "sha256": "3598e973aa45780a6b6656e4ab58f5134bc132a04b287e4033760bf27bdca277"
+    },
+    {
+      "file": "requests.txt",
+      "sha256": "9ddf98c0e92c5bf7f6d65cf2e1b8e4057c94da613e34f6466a1bcc775cba6dc3"
+    }
+  ],
+  "executor": [
+    {
+      "file": "operations.json",
+      "sha256": "1f598f8f12d1aaae876ae708e1fd06fa1e921e4ae0c6b8f2f1db115ad54d56e4"
+    },
+    {
+      "file": "reconcile.py",
+      "sha256": "d6d42bcac2a0d43f42db1f3047454485782b6b5e4204d399613b3b6d0873f847"
+    },
+    {
+      "file": "execute.py",
+      "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+    },
+    {
+      "file": "tabular.py",
+      "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+    }
+  ],
+  "mutations": [],
+  "node": "v24.15.0",
+  "seconds": 1.357,
+  "summary": {
+    "counts": {
+      "review": 5,
+      "hold": 11,
+      "clear": 3,
+      "duplicate": 1
+    },
+    "review_fen": 17810,
+    "receipt_count": 20,
+    "line_count": 18
+  }
+}
